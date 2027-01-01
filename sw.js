@@ -1,4 +1,4 @@
-const CACHE_NAME = 'internet-tools-v48';
+const CACHE_NAME = 'internet-tools-v49';
 const ASSETS = [
     './',
     './index.html',
