@@ -541,6 +541,11 @@
 
         .cons-full { grid-column: 1 / -1; }
 
+        /* بديل لنص حقل التاريخ الفارغ: كروم أندرويد يرسم العربي مقلوباً */
+        .date-ph { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; pointer-events: none; color: var(--text-main); padding: 0 28px; font-size: 0.8rem; white-space: nowrap; }
+        .cons-input[type="date"]:invalid:not(:focus) + .date-ph { display: flex; }
+        .cons-input[type="date"]:invalid:not(:focus)::-webkit-datetime-edit { opacity: 0; }
+
         /* native date/time inputs */
         input[type="date"], input[type="time"] {
             color-scheme: light;
@@ -1390,7 +1395,8 @@
             <div class="cons-group">
                 <label class="cons-label">تاريخ البداية</label>
                 <div class="cons-input-wrap">
-                    <input class="cons-input" type="date" id="startDate">
+                    <input class="cons-input" type="date" id="startDate" required>
+                    <span class="date-ph">يوم/شهر/سنة</span>
                 </div>
             </div>
             <div class="cons-group">
@@ -1405,7 +1411,8 @@
             <div class="cons-group">
                 <label class="cons-label">تاريخ الانتهاء</label>
                 <div class="cons-input-wrap">
-                    <input class="cons-input" type="date" id="endDate">
+                    <input class="cons-input" type="date" id="endDate" required>
+                    <span class="date-ph">يوم/شهر/سنة</span>
                 </div>
             </div>
             <div class="cons-group">
