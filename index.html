@@ -377,12 +377,12 @@
 
         .cons-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px 20px;
             margin-bottom: 18px;
         }
 
-        .cons-group { position: relative; }
+        .cons-group { position: relative; min-width: 0; }
         .cons-label {
             display: block;
             font-size: 0.8rem;
@@ -409,6 +409,7 @@
 
         .cons-input {
             width: 100%;
+            min-width: 0;
             height: 40px;
             min-height: 42px;
             max-height: 42px;
