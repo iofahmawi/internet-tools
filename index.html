@@ -431,7 +431,7 @@
             box-sizing: border-box;
         }
         .cons-input-wrap .cons-input {
-            padding-left: 30px;
+            padding-right: 30px;
         }
         .cons-input:focus {
             border-color: var(--accent-color);
@@ -542,9 +542,14 @@
         .cons-full { grid-column: 1 / -1; }
 
         /* بديل لنص حقل التاريخ الفارغ: كروم أندرويد يرسم العربي مقلوباً */
-        .date-ph { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; pointer-events: none; color: var(--text-main); padding: 0 28px; font-size: 0.8rem; white-space: nowrap; }
+        .date-ph { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; pointer-events: none; color: var(--text-main); padding: 0 30px 0 8px; font-size: 0.8rem; white-space: nowrap; }
         .cons-input[type="date"]:invalid:not(:focus) + .date-ph { display: flex; }
         .cons-input[type="date"]:invalid:not(:focus)::-webkit-datetime-edit { opacity: 0; }
+
+        /* مكان ثابت لأيقونة التقويم والساعة */
+        .cons-input[type="date"], .cons-input[type="time"] { position: relative; }
+        .cons-input[type="date"]::-webkit-calendar-picker-indicator,
+        .cons-input[type="time"]::-webkit-calendar-picker-indicator { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); margin: 0; width: 16px; height: 16px; padding: 0; }
 
         /* native date/time inputs */
         input[type="date"], input[type="time"] {
